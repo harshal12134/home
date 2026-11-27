@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Futuring Home Control</title>
+<style>
+:root{--bg:#111;--card:#1c1c1c;--line:#2e2e2e;--text:#eee;--mute:#999;--on:#1db954;--off:#333;--accent:#00aaff;--bad:#e5484d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;padding:16px;text-align:center}
+.wrap{max-width:420px;margin:0 auto}
+img.logo{width:72px;height:72px;border-radius:50%;display:block;margin:8px auto}
+h1{font-size:1.3rem;margin:6px 0 2px}
+.sub{color:var(--mute);font-size:.8rem;letter-spacing:2px;margin-bottom:14px}
+.status{display:inline-flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.9rem;margin-bottom:16px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--mute)}
+.dot.ok{background:var(--on)}.dot.bad{background:var(--bad)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dev{padding:34px 8px;font-size:1.1rem;border:0;border-radius:16px;background:var(--off);color:#aaa;cursor:pointer}
+.dev.on{background:var(--on);color:#fff}
+.dev:disabled{opacity:.45;cursor:not-allowed}
+form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left}
+label{display:block;font-size:.85rem;color:var(--mute);margin:10px 0 4px}
+input[type=text],input[type=password]{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#111;color:var(--text);font-size:1rem}
+.rem{display:flex;gap:8px;align-items:center;margin:12px 0;color:var(--mute);font-size:.9rem}
+.go{width:100%;padding:14px;border:0;border-radius:12px;background:var(--accent);color:#04121c;font-size:1rem;font-weight:600;cursor:pointer}
+.msg{margin:12px 0;color:var(--bad);font-size:.9rem;min-height:1.2em}
+.link{background:none;border:0;color:var(--mute);margin-top:18px;text-decoration:underline;cursor:pointer;font-size:.85rem}
+.hide{display:none}
+</style></head><body><div class="wrap">
+<img class="logo" alt="Futuring" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAB4AHgDASIAAhEBAxEB/8QAHAAAAQUBAQEAAAAAAAAAAAAAAAEEBQcIBgMC/8QAPhAAAQMDAQUFBAcIAQUAAAAAAQIDBAAFEQYHEiExQRNRYXGBFCIykQgVQlJiocEWFyMkcoKSsTSTotHS4f/EABsBAAEFAQEAAAAAAAAAAAAAAAABAgUGBwQD/8QALxEAAgEDAQYEBgIDAAAAAAAAAAECAwQRBQYSITFBYRMiUXEyM4GRsdGh4SNCwf/aAAwDAQACEQMRAD8AtQk5oyaFc6SsHbeS6C5NGTSUyu95gWKEubcZTcZlHDeWeZ7gOZPgONOhGU5KMVlsRvCyx7vGvh+U1GaLr7rbTYGStxQSMeZqm9TbbJskqj6fYERrl7S+kKcV5J5J9cmq6uF0n3d3trhMkS3Oe884VY8ug9Kttjshc1kpXEtztzf6IytqlOPCCz+DRMzaPpOCopdvsNSgcENEuHP9oNM/3taO3sfWx8/Z3P8A1rPOSOtJU7HYy0S805N/T9M43q1XpFGk4e0fSc5QS1fYaVE4AdJbJ/yAqfYlMymg9HeaeaIyFtqCk48xWXbNYLvqOT7LZ7bLuL3VEdsr3fMjgPWrO0vsC2kNvIksyYthUSCSqWd8DxS3nPkTXLcbF02s0KrT78fxg9Kery/3iWzk0ZNe+m9A6rht9lf7zbJyQn3XmI60OZ8R8JGOuAaJ8F23SVR3cEp4hQ5KHQ1UtQ0W7sVvVY+X1XFf0SdC7p1niL4nhk0ZNJRUTlnSLk0UlFGWAqudJSq50xvN2iWK2SLjOc7OOwneURzJ6AeJPAU+MJTkoxWWxG0uLI/V+r4Gj7YZcs9o6vKWI6ThTyv0A6np51nvUeprnqqeZlyf31ckNp4IaT3JHTz5mjU2o5mqbu9cphAK/dbbB91pA5JH/nqeNRVaxoWhU7Cnvz41Hzfp2RWb29lWlhfCLSUVaezPYNd9bNtXO6uLtVnXxQrdy/IHehJ4AfiPoDVh4HCVYTjmQPM1dmyfYCq/Rmb9qztY1tWAtmElRQ4+nnvOHmhB7uZHcKuTTGg9B6OntWy2W6H9ZqZL+88O2kKQkgb5Uc7oyRx4AnlXDbbNts/SV3bsOmXWEzWQFzH3Ww4G8j3WwDwzg7xPTIHU0mcgNNU7ftOaJZNi0NaYj/Y5R2wT2UVBH3QOLh8cgeJqqL5tl15f1K9o1FKjtqGOyhYYQB/bx+Zr3kbbdZTgRPftU9OMbku2MuJH/bTNWotJ39W5etMos7quHt1hUUBPDmqOslKh/SUmhIDnHrzdJLwdfuc5xzO92i5K1Kz35J51oBvUlz13soa1dbnQdSaey3MRjKZTScFaVJHMKThY6hQOKpLUGjpVmhN3WJKj3ayPL7Nq4xM7m/8AccSfeaX+FXoTVmfRduOdQ3uxugLjTIQeUhXwkoVunh1ylwj0rzrUoVYOE1lMdCTi8o6zR+r4GsbZ7XEIQ6jCX45VlTSv1B6H9anqzcmfM2c63mIiHC7fLdjLaUeDraVkbqiO8AeRrQdmvES/WyPcoS99iQneHek9QfEHgayvaDRHYVN+n8uXLt2LJY3njRxL4kPqKKKrh3go8apjbZqYyLgzp+Or+HGw9Ix9pwj3U+gOfM1ckp9uMw6+6QG2kFxZJ4YAJP8AqsrXS4u3a5Srg8SXJTqnVA9MnOPQcKuGyFiqty7iS+Dl7v8Aoi9UrbtNQXX8DWiinVqt67tdIdubWhtct9thK1nASVqCQT5ZrTOhXi2tgOydrVUv9pb2yF2mK4Ux2FpyJTo5k96E93U8OQNXftS2iQ9nOnFTMIdnv5ahRjyW5jmfwJGCfQDnXSWSyQdM2KJbIYDUSCyGkZwMJSOJPnxJPiax1tW1y5r3WUq4JcJgMExoSOiWkn4sd6jlXqO6mgXDsdur9q0LqraVfnnJk2Y44tTrnNaGRhKR3ArUQByGBis6XCfJuk6TPmOF2TKdU86s81LUck/nV66ncXafou2OO2QkTVsBwfeCnVuH/QqgvPjSoAooopwE/o/V0jSdwU4GUzbdKT2U+3u8WpbXVJB4b33Vcwat/Zpo9rTe1i1XOyPLlabvFukyIL6uJSndGWl/iSeHj5g1QNaS+i/cZjmmLuxJbLkKBKCoyt3JCloJcSPkk4H3qa0CKX2qFH7ytTbnAfWL3zzx/Ouk2J6lVFuT2n31ksygXo/4XQPeA8wPmKr++3Nd6vdwujm8FTJLsghXP3lk8fQgV52y4O2q4xp7J/iRnUupHeUnOPXlXDqlkru1nRfVcOz6Hvb1nTqKZqyivKM+3LjtSWlBTbyEuII5bpGR+RorE2nF4Zbk88UQO0iYYOiLy6kqCjH7MEHByohP61m0jBxWhtrWf2DuWOWWs/8AUTWeK0zYyKVpOXVy/wCL9lf1Z/5UuwUqVFCgpKlJUk5BTzB6EUlFXAijZGznV8Xaps9U3KdUmYWFQbglCt1aVlGCsHpvA7w8cjpWTNU6cmaR1BNsk9JD8R0o3sYC0c0rHgRg1J7O9fXDZ5qFu6Q0l5hSezlRd7CX285x4KHMHofAmr413pSxbddLsai0rKYVd4qNxG97ilDmWHR9lWc4PQ55g5prA5LUjou30YbC83lwwpLTbhH2N1xxHH5p+dUZV1bLEv3bSur9ld1bXEuLja5MNl5O6tLycEpweoUlCvUnjVLqSpClIWgoWk4Uk80nuoQM+aKKdWy1z71ObgWyI9MlunCGWUbyifLu8TwpcgecOHIuEtiHEZW9JfWG2m0DKlqJwAPU1tDZ1Yrfs909adLKeQbi82uQ7uce1cGC6r+kEpSCfAVV2lNLWDYRaP2o1fIakahebIiQmlBSkZGClvvV0UvkBkDxl9hd0u2vtT6i1rd/stot0VtPwMoz2ikJ8vcz1JOaR8QM/wCuLYmzazvtuQAER576E4GPd3zjHhg1B+ddXtXeS9tL1MpOMC4Op4eBx+lcpQgNI7OJpn6Hs7qs7yWOyJJzkoUU/pRTPZJvfsFb97lvvY8u0P8A9orEtUgoXlWK5KT/ACW+2eaUX2Q+2kQzO0PeWkhRUmP2oCRk5QoK/Ss2niSRWspTDcph1h4AtuoUhYI4YIwf91la6W520XKVb3gQ5FdU0rPgcZ9edXbYq4Tp1aD5p5+5EatTeYzGtFFFXkhwqW03qm86RuIuFknuwpGAFFBylxP3VJPBQ86iQoKGQQR4HNFAFzRNulkvkyBO1dphSbtBUlTF3tDu48kjPDdUeKTyKSSME8Kf642Z6Qvkd7aHDv1wjWW5KD7iYdt9p9nWfjKgFApBVnII90kjuqiq67Z/tMvez2YtUEolQHz/ADECQSWnvH8KsdR6gimgTMSLsdtiUuS7nqq+LwctMx0xkHzyQfkakXNuTOnoLlv0BpSBp1pYAVJd/jPq8Tnhn+oqqUFq2PbTCH4dxd0XdnOK4rm6lhSjzwD7n+JT5U6b+ixIlJ34usoTzZwQpEMqGPRZFIBSt0utyv8APcnXOXJuEx4jecdVvLV3JH6AVr3QNmj7Ktl7X1iUtORI6505R6OEbyk+nBPpXO6F+jnaNJXaPebjcnrtJintGmiwGmUrHJRGSSRzGTzGa5X6Re1FiY2dGWZ8OoSsLuLyDlJI4pZB64PFXkB30AUVcZztzuEqe8SXZTy3156KUokj86b/AJUU5ttvdutxjQGBlyS6lpPXBUcflzonJQi5PkhUm3hGiNm8MwdD2dpWd5THakEYI31FX60V0EaO3EjtRmgEtsoS2gDlugYH5CisMuq3jVp1fVt/dlxpx3YKPoequdUxts0wqNcWdQR0fwZIDMjH2XAPdPqBjzT41dCudMbzaIl9tki2zkb8d9O6oDmO5Q8QeIrt0jUHY3Ua3Tk/Y8bugq1Nx69DK1WBsY06zedSyZkhNseTbYb0ptic8lKFvBB7MqSfiQk8VHkMAmuU1Lp2Zpa7vW2Ynij3m3AMJdR0UPP8jwqc2X3CJbbvdnJslmMhyxz2UKdUEhTim8JSCepPIVstOrGrBTg8plVlFxluvmNdVxtQXdt7U93XAkJ9rNtW/DU0G1OIRve6GwAU7v2hwNedv0Hd7g7YUb0OO3f9/wBjefkJQkBC9xRVnlx5DmeQFTOn2WNR7M3tPsXK3RbnEuwnhmbJSwHmizuKKVKOMpI4ipG/XG1WuHszYRd4Fw+qFuKmLiLK0tfzKVnoDwGeOOOMjpTsjcEFedmdztmp2NPxp9pnyJUxcKOGJiFL3h1cQCS35K8qhbRpm53ubOhwmmlvQGHpL4U4AA218ZBPPHd1rvpbMPTe1mJrCTe7NJtMm+GU2uJLS872K1KPaKbTxSBkA5r20zaYmkr9qeZcNR6eWzMtNwbiezzkuKkdoMpIA+HPcrBJ4AHBoA4e06DvF5tcS6M+xM22S85H9qlykstNqRjO+VfCOIA6k8hT1VovOntP35IjQ8QJzDD0+NOJWypSSQhG4rdWlQ5np58i5XGM5sosFtRKQqS3dZjrkcLBUlJQndUpPdzwfOltU+G1sp1Jb1SWUS3rlCW1HUoBbiUpVkpTzIGeNIA9Ts/1k+uGxKu8SMu4sNvRGpd5CFSkrHupQkqySeWDgZOM1z9t0VfLncZ9vbiIYdtu97auW8lhqLhW6d9ajgceHPj0roNf3SBN1RpiRDmR322LXbG3XW1hQbUj4kqI5FPUdK66E23qjW20RgNM3LTkx32hakPhlDzyFAs9nIPuIV7yviyCAeGaAwVrqbQ9z0lHiv3F+2KTLAWyIs1D6loOcLAT9n3SN7lnhXW7E9NGVc3tQPoPZRMtRyftOke8R/SD81V46i05qPUd1sGn0aadsVuhx1NQypz2hHZlW+64p4cFnJ5DhyAFXBZbRFsNrj22EjdYYTup7yeqj4k8TVU2q1ZUKDtoPzz/AIXX7knpttvz8SXJD6iiiswLEKrnSUqudJQ+YEDq/SEDWFsMSWOzeRksSEjKmVfqD1H61nzUWmrlpeeYVyYKFcShxPFDqfvJPX/YrUNMbxZoF+hLhXGK3JYXzSvmD3gjiD4irHom0NSwfhz81P09Pb9HBd2Ma3mXBmVyOhoqztT7E58ZSn9PvpmNE/8AHeUEup8lclD5Gq7uFsnWp/sZ8N+I50S8gpJ+fOtKstUtbxZozT7dV9Cv1bepSfmQ15UcqPGipDJ4hRS4OM4pxb7bNur4YgRH5Tn3GWys/ly9aZOcYLMnhCpNvCG1dxoJ+TfLc/pBywC8W1+UiapQkKjqiuBO52hcAII3eG6Qc9KltM7FJ8pSX9QPiGznPs7JCnVeauSfzNW1Z7Lb7DCRCt0VEZhP2U8ye8nmT4mqpq21dCgnC2e/P+F9epJW2mzn5qnBHtZrXbtOWRqyWeO5HhNuKe3XHi6pS1DiSTy8gAKcUUVnF1d1bqo6tZ5kyfp04047sFhBRRRXOPFVzpKKKHzAKKKKAErzkRmJbSmZDLb7SuBQ6kKSfQ0UUsW4vKBrPMgJmzjSU5W87YoiVZzlnebJ/wASKZ/ul0dvZ+rHPL2lzH+6KK7YapeQWI1ZJe7PF21J84r7DuHs40lCVvNWKKpWcgu7zhB/uJroI8ZmG0GozLbDY+w0gJT8hRRXhWuq1b5s3L3bY+NKEfhSR60UUV4DwooooAKKKKAP/9k=">
+<h1>Home Control</h1><div class="sub">FUTURING SMART HOME</div>
+
+<form id="login">
+  <label for="u">Username</label><input id="u" type="text" autocomplete="username" autocapitalize="off">
+  <label for="p">Password</label><input id="p" type="password" autocomplete="current-password">
+  <div class="rem"><input id="r" type="checkbox" checked><label for="r" style="margin:0">Remember on this phone</label></div>
+  <button class="go" type="submit">Connect</button>
+  <div class="msg" id="err"></div>
+</form>
+
+<div id="panel" class="hide">
+  <div class="status"><span class="dot" id="cd"></span><span id="ct">Connecting...</span>
+    <span style="color:var(--mute)">|</span><span class="dot" id="bd"></span><span id="bt">Board: ?</span></div>
+  <div class="grid" id="g"></div>
+  <button class="link" id="out">Log out</button>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script>
+const HOST="wss://zb6b0dc1.ala.us-east-1.emqxsl.com:8084/mqtt";
+const NAMES=["Device 1","Device 2","Device 3","Device 4"];
+const $=id=>document.getElementById(id);
+let client=null, st=[null,null,null,null], boardOnline=false;
+
+function store(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}
+
+NAMES.forEach((n,i)=>{const b=document.createElement("button");b.className="dev";b.id="b"+i;b.textContent=n;b.disabled=true;
+  b.onclick=()=>{if(!client)return;const want=st[i]==="ON"?"OFF":"ON";client.publish("futuring/relay"+(i+1)+"/set",want)};
+  $("g").appendChild(b);});
+
+function draw(){
+  NAMES.forEach((n,i)=>{const b=$("b"+i);const known=st[i]!==null;
+    b.className="dev"+(st[i]==="ON"?" on":"");b.textContent=n+(known?(st[i]==="ON"?" ON":" OFF"):"");
+    b.disabled=!(client&&client.connected&&boardOnline);});
+  $("bd").className="dot"+(boardOnline?" ok":" bad");$("bt").textContent="Board: "+(boardOnline?"online":"offline");
+}
+function setConn(ok,text){$("cd").className="dot"+(ok?" ok":" bad");$("ct").textContent=text;}
+
+function start(u,p){
+  $("err").textContent="";
+  if(client){client.end(true);client=null;}
+  $("login").classList.add("hide");$("panel").classList.remove("hide");setConn(false,"Connecting...");draw();
+  const c=mqtt.connect(HOST,{username:u,password:p,clientId:"web-"+Math.random().toString(16).slice(2,10),reconnectPeriod:3000,connectTimeout:8000,clean:true});
+  client=c;
+  c.on("connect",()=>{setConn(true,"Connected");c.subscribe("futuring/#");draw();});
+  c.on("reconnect",()=>setConn(false,"Reconnecting..."));
+  c.on("offline",()=>{setConn(false,"Offline");draw();});
+  c.on("close",()=>{setConn(false,"Disconnected");draw();});
+  c.on("error",e=>{const m=String(e&&e.message||e);
+    if(/not authorized|bad user|credentials/i.test(m)){c.end(true);client=null;back("Wrong username or password.");}
+    else setConn(false,"Error: "+m);});
+  c.on("message",(t,pl)=>{const v=pl.toString().trim().toUpperCase();
+    let m=t.match(/^futuring\/relay([1-4])\/state$/);
+    if(m){st[+m[1]-1]=v;draw();return;}
+    if(t==="futuring/status"){boardOnline=(v==="ONLINE");draw();}});
+}
+function back(msg){$("panel").classList.add("hide");$("login").classList.remove("hide");$("err").textContent=msg||"";boardOnline=false;st=[null,null,null,null];}
+
+$("login").addEventListener("submit",e=>{e.preventDefault();
+  const u=$("u").value.trim(),p=$("p").value;if(!u||!p){$("err").textContent="Type username and password.";return;}
+  if($("r").checked){store("fu",u);store("fp",p);}else{store("fu",null);store("fp",null);}
+  start(u,p);});
+$("out").onclick=()=>{if(client){client.end(true);client=null;}store("fu",null);store("fp",null);$("p").value="";back("");};
+
+$("u").value=load("fu");$("p").value=load("fp");
+if(load("fu")&&load("fp"))start(load("fu"),load("fp"));
+</script></body></html>
